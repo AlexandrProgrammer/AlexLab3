@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Архив Колледжа | Реестр</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 30px; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #3498db; margin-bottom: 20px; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #34495e; color: white; }
+        .btn { padding: 8px 15px; border-radius: 5px; text-decoration: none; font-size: 14px; display: inline-block; }
+        .btn-add { background: #27ae60; color: white; }
+        .btn-view { background: #3498db; color: white; }
+        .btn-edit { background: #f1c40f; color: #2c3e50; }
+        .status { font-weight: bold; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-flex">
+        <h1>📜 Реестр Магических Миссий</h1>
+        <a th:href="@{/archive/upload}" class="btn btn-add">+ Загрузить новый отчет</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID Миссии</th>
+            <th>Дата</th>
+            <th>Локация</th>
+            <th>Примененные техники</th>
+            <th>Результат</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="m : ${missions}">
+            <td th:text="${m.missionId}">ID</td>
+            <td th:text="${m.date}">Date</td>
+            <td th:text="${m.location}">Location</td>
+            <td>
+        <span th:each="t : ${m.techniques}" class="badge"
+              th:text="${t.name}" style="background:#9b59b6; color:white; margin:2px; padding:2px 5px; border-radius:3px;">
+        </span>
+                <span th:if="${#lists.isEmpty(m.techniques)}" style="color:#ccc;">Нет</span>
+            </td>
+            <td class="status" th:text="${m.outcome}">Outcome</td>
+            <td>
+                <a th:href="@{/archive/report/{id}(id=${m.id})}" class="btn btn-view">👁 Просмотр</a>
+                <a th:href="@{/archive/edit/{id}(id=${m.id})}" class="btn btn-edit">✏️ Редактировать</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(missions)}">
+            <td colspan="5" style="text-align: center; color: #999; padding: 30px;">Архив пуст. Начните с загрузки файла.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

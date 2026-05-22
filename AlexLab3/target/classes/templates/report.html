@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GUI Отчет по миссии</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f3f5; padding: 40px; }
+        .report-paper { background: white; max-width: 850px; margin: auto; padding: 40px; border-top: 10px solid #2c3e50; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .title-block { text-align: center; border-bottom: 2px double #eee; padding-bottom: 20px; margin-bottom: 30px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        .section-title { background: #f8f9fa; padding: 8px; border-left: 4px solid #3498db; margin: 20px 0 10px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; border: 1px solid #eee; text-align: left; }
+        th { background: #fbfbfb; }
+        .json-data { background: #fffbe6; padding: 15px; border: 1px solid #ffe58f; border-radius: 5px; font-family: monospace; }
+        .back-nav { margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="report-paper">
+    <div class="title-block">
+        <h1>ОТЧЕТ О МАГИЧЕСКОЙ ОПЕРАЦИИ</h1>
+        <h2 th:text="'№ ' + ${mission.missionId}">№ 000</h2>
+    </div>
+
+    <div class="info-grid">
+        <div><strong>📍 Локация:</strong> <span th:text="${mission.location}">-</span></div>
+        <div><strong>📅 Дата:</strong> <span th:text="${mission.date}">-</span></div>
+        <div><strong>📊 Результат:</strong> <span th:text="${mission.outcome}">-</span></div>
+    </div>
+
+    <div class="section-title">👤 УЧАСТНИКИ (МАГИ)</div>
+    <table>
+        <thead>
+        <tr>
+            <th>Имя оператора</th>
+            <th>Ранг / Квалификация</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${mission.sorcerers}">
+            <td th:text="${s.name}">Name</td>
+            <td th:text="${s.rank}">Rank</td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="section-title">🔮 ПРИМЕНЕННЫЕ ТЕХНИКИ</div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Название</th>
+            <th>Тип</th>
+            <th>Владелец</th>
+            <th>Урон</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${mission.techniques}">
+            <td th:text="${t.name}">-</td>
+            <td th:text="${t.type}">-</td>
+            <td th:text="${t.owner}">-</td>
+            <td th:text="${t.damage != null ? t.damage : '0'}">0</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${!mission.extraFields.isEmpty()}">
+        <div class="section-title">🔍 ДОПОЛНИТЕЛЬНАЯ АНАЛИТИКА</div>
+        <div class="json-data">
+            <div th:each="entry : ${mission.extraFields}">
+                <strong th:text="${entry.key} + ': '"></strong>
+                <span th:text="${entry.value}"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-nav">
+        <a th:href="@{/archive}" style="color: #3498db; text-decoration: none; font-weight: bold;">🏠 Вернуться к общему реестру</a>
+    </div>
+</div>
+</body>
+</html>
